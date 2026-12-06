@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4efe8" />
+  <meta name="description" content="Gatherly brings every event memory together. A beautiful, private photo and video sharing gallery for every celebration." />
+  <title>Gatherly — Every moment, together.</title>
+  <style>
+    :root {
+      --ivory:#f4efe8; --paper:#fbf9f5; --sand:#e7dccf; --champagne:#d5c2ac;
+      --taupe:#887766; --brown:#514438; --ink:#342d27; --muted:#81776e;
+      --line:#e5ddd3; --white:#fffefa; --shadow:0 18px 55px rgba(70,54,39,.09);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .announcement{background:var(--brown);color:#f7f1e9;text-align:center;padding:8px 16px;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+    header{position:sticky;top:0;z-index:10;background:rgba(251,249,245,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(229,221,211,.8)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-family:var(--serif);font-size:30px;letter-spacing:-1.3px;color:var(--brown)}
+    .brand span{color:var(--taupe)}
+    .navlinks{display:flex;align-items:center;gap:30px;font-size:13px;color:#65594f}
+    .navlinks a:hover{color:#a18467}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--brown);background:var(--brown);color:white;padding:13px 20px;border-radius:3px;font-size:12px;letter-spacing:.06em;transition:.2s;cursor:pointer}
+    .nav-cta:hover,.btn:hover{background:#6b5949;transform:translateY(-1px)}
+    .btn.secondary{background:transparent;color:var(--brown);border-color:#b9aa9a}
+    .btn.secondary:hover{background:#f1ebe3}
+    .menu{display:none;border:0;background:none;color:var(--brown);font-size:24px}
+    .hero{padding:76px 0 78px;background:var(--ivory);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1fr 1.03fr;gap:60px;align-items:center}
+    .eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);font-weight:650}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:normal clamp(48px,6vw,76px)/1.03 var(--serif);letter-spacing:-2.7px;color:var(--brown);margin:20px 0}
+    h1 em{font-weight:normal;color:#a18b75}
+    .lead{font-size:16px;color:#75695f;max-width:440px;line-height:1.85}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .micro{font-size:11px;color:#8b8076;margin-top:18px}
+    .hero-art{position:relative;min-height:430px}
+    .hero-photo{position:absolute;inset:0 35px 20px 20px;border-radius:180px 180px 5px 5px;overflow:hidden;background:#d9c9b8}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.75)}
+    .floating-card{position:absolute;right:0;bottom:0;background:var(--white);padding:20px 22px;box-shadow:var(--shadow);width:205px;border:1px solid #eee7de}
+    .floating-card .script{font:italic 24px var(--serif);color:var(--brown)}
+    .floating-card small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+    .section{padding:88px 0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 42px}
+    h2{font:normal clamp(34px,4vw,48px)/1.12 var(--serif);letter-spacing:-1px;color:var(--brown);margin:12px 0}
+    .section-head p{color:var(--muted);font-size:14px;line-height:1.8}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .step{padding:27px 22px;border:1px solid var(--line);background:#fffdfa;min-height:205px}
+    .step-no{font:italic 25px var(--serif);color:#b29d87}
+    .step h3{font:normal 23px var(--serif);color:var(--brown);margin:17px 0 8px}
+    .step p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+    .demo{background:#eee7de}
+    .demo-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:center}
+    .demo-copy h2{text-align:left}
+    .demo-copy p{font-size:14px;color:#75695f;line-height:1.9}
+    .demo-note{font-size:11px!important;color:#927d68!important;border-left:2px solid #c2ad96;padding-left:13px;margin-top:20px}
+    .upload-card{background:var(--white);padding:30px;box-shadow:var(--shadow);border:1px solid #e9e0d6}
+    .upload-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:20px}
+    .upload-top strong{font:normal 25px var(--serif);color:var(--brown)}
+    .pill{font-size:9px;letter-spacing:.12em;text-transform:uppercase;background:#f0e9e0;color:#786653;padding:7px 10px;border-radius:30px}
+    .drop{border:1px dashed #c7b6a4;background:#faf7f2;text-align:center;padding:32px 15px;cursor:pointer;transition:.2s}
+    .drop:hover,.drop.drag{background:#f2ebe2;border-color:#9d856c}
+    .upload-icon{font-size:27px;color:#9b856f}
+    .drop h3{font:normal 22px var(--serif);color:var(--brown);margin:9px 0 4px}
+    .drop p{font-size:11px;color:var(--muted);margin:0}
+    .file-input{display:none}
+    .preview{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}
+    .preview img,.preview video{width:100%;height:78px;object-fit:cover;background:#eee;border:1px solid var(--line)}
+    .preview-empty{font-size:11px;color:#978b80;text-align:center;padding:13px 0;grid-column:1/-1}
+    .demo-btn{width:100%;margin-top:18px}
+    .gallery{display:grid;grid-template-columns:1.1fr .9fr .9fr;grid-template-rows:190px 190px;gap:12px}
+    .gallery figure{margin:0;overflow:hidden;background:#e6ddd2;position:relative}
+    .gallery figure:first-child{grid-row:span 2}
+    .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s;filter:saturate(.78)}
+    .gallery figure:hover img{transform:scale(1.04)}
+    .gallery-label{position:absolute;bottom:12px;left:12px;background:rgba(251,249,245,.92);padding:7px 11px;font:italic 15px var(--serif);color:var(--brown)}
+    .event-types{background:#f5f0e9}
+    .type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .type{padding:22px 14px;text-align:center;border:1px solid #e5dbcf;background:#fbf9f5}
+    .type span{display:block;font:normal 23px var(--serif);color:var(--brown);margin-bottom:5px}
+    .type small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .cta{background:var(--brown);color:#f8f2e9;text-align:center;padding:82px 20px}
+    .cta h2{color:#f8f2e9}
+    .cta p{color:#d7cabc;font-size:14px;max-width:520px;margin:0 auto 25px}
+    .cta .btn{background:#f4eee6;color:var(--brown);border-color:#f4eee6}
+    footer{padding:30px 0;background:#f7f3ed;border-top:1px solid var(--line)}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    footer p{font-size:10px;color:#8b8076;margin:0}
+    .footer-brand{font:normal 25px var(--serif);color:var(--brown)}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#514438;color:white;padding:12px 18px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media(max-width:800px){
+      .hero-grid,.demo-grid{grid-template-columns:1fr;gap:35px}
+      .hero{padding:55px 0}.hero-art{min-height:360px}
+      .steps{grid-template-columns:repeat(2,1fr)}
+      .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--paper);padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+      .navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}
+      .type-grid{grid-template-columns:repeat(2,1fr)}
+      .section{padding:65px 0}
+    }
+    @media(max-width:520px){
+      .wrap{width:min(100% - 30px,1160px)}
+      .announcement{font-size:9px}
+      .brand{font-size:27px}
+      h1{font-size:51px}
+      .hero-art{min-height:315px}
+      .hero-photo{inset:0 20px 15px 0}
+      .floating-card{width:170px;padding:14px}
+      .steps{gap:9px}.step{padding:18px 15px;min-height:190px}
+      .gallery{grid-template-columns:1fr 1fr;grid-template-rows:170px 130px 130px}
+      .gallery figure:first-child{grid-row:span 2}
+      .upload-card{padding:20px}
+      .footer-row{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little more magic in every memory · Now welcoming event enquiries</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Gatherly home">gatherly<span>.</span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#how">How it works</a><a href="#experience">The experience</a><a href="#events">For every event</a>
+      </nav>
+      <a class="nav-cta" href="#demo">Explore the demo</a>
+      <button class="menu" id="menu" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Your event, from every perspective</div>
+          <h1>Every moment,<br><em>together.</em></h1>
+          <p class="lead">The little glances, happy tears, spontaneous dances and moments in between. Gather every guest's photos and videos in one beautiful place.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#demo">Discover Gatherly</a>
+            <a class="btn secondary" href="#how">How it works</a>
+          </div>
+          <p class="micro">No app to download · Just scan, capture and share</p>
+        </div>
+        <div class="hero-art">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1100&q=85" alt="Romantic wedding celebration" />
+          </div>
+          <div class="floating-card"><div class="script">The best day.</div><small>Seen through everyone's eyes</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Effortlessly collected</div>
+          <h2>Four little steps.<br>One beautiful collection.</h2>
+          <p>Gatherly makes it simple for everyone to contribute to the story of your celebration, without another app or complicated setup.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-no">01</div><h3>Scan</h3><p>Guests scan the event's unique QR code using their phone camera.</p></article>
+          <article class="step"><div class="step-no">02</div><h3>Capture</h3><p>They take photos and videos of the moments they want to remember.</p></article>
+          <article class="step"><div class="step-no">03</div><h3>Share</h3><p>They choose their favourite files and upload them through the event page.</p></article>
+          <article class="step"><div class="step-no">04</div><h3>Relive</h3><p>Everyone with permission can revisit the shared event gallery.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo" id="demo">
+      <div class="wrap demo-grid">
+        <div class="demo-copy">
+          <div class="eyebrow">A little preview</div>
+          <h2>See how simple sharing can be.</h2>
+          <p>Guests can choose photos and videos right from their phone. The event gallery brings every perspective together, so the host can revisit the celebration long after the last song.</p>
+          <p class="demo-note">Prototype preview: files selected here stay in your browser for demonstration only. They are not uploaded or saved to Gatherly yet.</p>
+        </div>
+        <div class="upload-card">
+          <div class="upload-top"><strong>Share a moment</strong><span class="pill">Guest preview</span></div>
+          <label class="drop" id="drop" for="files">
+            <div class="upload-icon">＋</div>
+            <h3>Choose your memories</h3>
+            <p>Tap to select photos or videos from your device</p>
+            <p style="margin-top:8px">JPG · PNG · HEIC · MP4 · MOV</p>
+          </label>
+          <input class="file-input" id="files" type="file" accept="image/*,video/*" multiple />
+          <div class="preview" id="preview"><div class="preview-empty">Your selected files will appear here.</div></div>
+          <button class="btn demo-btn" id="demoUpload">Preview my selection</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">A shared collection</div>
+          <h2>All the moments you<br>might have missed.</h2>
+          <p>From the official highlights to the wonderfully unexpected candid shots, every guest sees something different.</p>
+        </div>
+        <div class="gallery">
+          <figure><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=80" alt="Wedding guests celebrating together"><figcaption class="gallery-label">The celebration</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80" alt="Wedding couple moment"><figcaption class="gallery-label">The little glances</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=700&q=80" alt="Elegant event table details"><figcaption class="gallery-label">The details</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=700&q=80" alt="Friends enjoying a celebration"><figcaption class="gallery-label">The laughter</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=700&q=80" alt="Wedding reception details"><figcaption class="gallery-label">The atmosphere</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section event-types" id="events">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Made for togetherness</div>
+          <h2>Every reason to gather.</h2>
+          <p>One easy way to collect the memories, whatever the occasion.</p>
+        </div>
+        <div class="type-grid">
+          <div class="type"><span>Weddings</span><small>All the happy tears</small></div>
+          <div class="type"><span>Birthdays</span><small>Every candle and cheer</small></div>
+          <div class="type"><span>Debuts</span><small>A night to remember</small></div>
+          <div class="type"><span>Corporate</span><small>Moments worth sharing</small></div>
+          <div class="type"><span>Reunions</span><small>Old friends, new memories</small></div>
+          <div class="type"><span>Baby showers</span><small>Little beginnings</small></div>
+          <div class="type"><span>Anniversaries</span><small>Love through the years</small></div>
+          <div class="type"><span>Celebrations</span><small>Your day, your story</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="eyebrow" style="color:#d5c2ac">Your memories belong together</div>
+      <h2>Let's gather something<br>beautiful.</h2>
+      <p>Planning a celebration? Be among the first to experience a simpler way to collect every guest's photos and videos.</p>
+      <a class="btn" href="#demo">Try the guest upload preview</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div class="footer-brand">gatherly.</div>
+      <p>© <span id="year"></span> Gatherly · Every moment, together.</p>
+      <p>Made for memories, shared with care.</p>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const menu = document.getElementById('menu');
+    const navlinks = document.getElementById('navlinks');
+    menu.addEventListener('click', () => navlinks.classList.toggle('open'));
+    navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const fileInput = document.getElementById('files');
+    const preview = document.getElementById('preview');
+    const drop = document.getElementById('drop');
+    const toast = document.getElementById('toast');
+    let selected = [];
+    let objectUrls = [];
+    function notify(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(notify.timer);
+      notify.timer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+    function showFiles(files) {
+      selected = Array.from(files || []).filter(f => f.type.startsWith('image/') || f.type.startsWith('video/'));
+      objectUrls.forEach(URL.revokeObjectURL);
+      objectUrls = [];
+      preview.innerHTML = '';
+      if (!selected.length) {
+        preview.innerHTML = '<div class="preview-empty">Your selected files will appear here.</div>';
+        return;
+      }
+      selected.slice(0, 8).forEach(file => {
+        const url = URL.createObjectURL(file); objectUrls.push(url);
+        let el;
+        if (file.type.startsWith('video/')) {
+          el = document.createElement('video'); el.src = url; el.muted = true; el.playsInline = true;
+        } else {
+          el = document.createElement('img'); el.src = url; el.alt = file.name;
+        }
+        el.title = file.name;
+        preview.appendChild(el);
+      });
+      if (selected.length > 8) {
+        const more = document.createElement('div');
+        more.className = 'preview-empty';
+        more.textContent = `+ ${selected.length - 8} more file(s)`;
+        preview.appendChild(more);
+      }
+    }
+    fileInput.addEventListener('change', e => showFiles(e.target.files));
+    ['dragenter','dragover'].forEach(evt => drop.addEventListener(evt, e => {e.preventDefault();drop.classList.add('drag')}));
+    ['dragleave','drop'].forEach(evt => drop.addEventListener(evt, e => {e.preventDefault();drop.classList.remove('drag')}));
+    drop.addEventListener('drop', e => showFiles(e.dataTransfer.files));
+    document.getElementById('demoUpload').addEventListener('click', () => {
+      if (!selected.length) return notify('Choose at least one photo or video to preview.');
+      const total = selected.reduce((sum, f) => sum + f.size, 0);
+      const mb = (total / (1024 * 1024)).toFixed(1);
+      notify(`${selected.length} file(s) selected · ${mb} MB · Demo only; nothing has been uploaded.`);
+    });
+  </script>
+</body>
+</html>
